@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BeautyBox — интернет-магазин косметики</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">BeautyBox</h1>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Поиск товаров...">
+        <select id="category-select" aria-label="Фильтр по категории">
+          <option value="all">Все категории</option>
+        </select>
+        <button id="cart-btn" class="cart-btn">Корзина (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Лучшие средства для твоей красоты</h2>
+      <p>Доставляем по всему Казахстану. Выбери уход, который тебе подходит.</p>
+    </section>
+
+    <section class="products-grid" id="products"></section>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <img class="product-img" alt="">
+        <h3 class="product-title"></h3>
+        <p class="product-desc"></p>
+        <div class="product-meta">
+          <span class="product-cat muted"></span>
+          <strong class="product-price"></strong>
+        </div>
+        <div class="product-actions">
+          <button class="details-btn">Подробнее</button>
+          <button class="add-btn">Добавить в корзину</button>
+        </div>
+      </article>
+    </template>
+
+    <!-- Cart modal -->
+    <div id="cart-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close-modal" id="close-cart">✕</button>
+        <h3>Корзина</h3>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+          <div>Итого: <strong id="cart-total">0 ₸</strong></div>
+          <div class="cart-actions">
+            <button id="checkout-btn" class="checkout-btn">Оформить заказ</button>
+            <button id="contact-btn" class="checkout-btn alt">Написать нам</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout modal -->
+    <div id="checkout-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close-modal" id="close-checkout">✕</button>
+        <h3>Оформление заказа</h3>
+        <form id="checkout-form">
+          <label>Имя:<input type="text" name="name" required></label>
+          <label>Телефон:<input type="tel" name="phone" required></label>
+          <label>Адрес доставки:<input type="text" name="address" required></label>
+          <label>Способ оплаты:
+            <select name="payment">
+              <option value="card">Картой (симуляция)</option>
+              <option value="cash">Наличными курьеру</option>
+              <option value="kaspi">Kaspi QR (симуляция)</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="pay-btn">Оплатить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedback-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close-modal" id="close-feedback">✕</button>
+        <h3>Написать нам</h3>
+        <form id="feedback-form">
+          <label>Имя:<input type="text" name="fname" required></label>
+          <label>Email:<input type="email" name="email"></label>
+          <label>Сообщение:<textarea name="message" rows="4" required></textarea></label>
+          <div class="form-actions">
+            <button type="submit" class="pay-btn">Отправить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Details modal -->
+    <div id="details-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close-modal" id="close-details">✕</button>
+        <h3 id="det-title"></h3>
+        <img id="det-img" style="width:100%; height:auto; border-radius:8px; margin:8px 0" alt="">
+        <p id="det-desc"></p>
+        <p><strong id="det-price"></strong> — <span class="muted" id="det-cat"></span></p>
+      </div>
+    </div>
+
+    <!-- Thank you modal -->
+    <div id="thanks-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close-modal" id="close-thanks">✕</button>
+        <h3>Спасибо!</h3>
+        <p>Мы получили вашу заявку/заказ. В ближайшее время свяжемся с вами.</p>
+        <p class="muted">Демо-версия: для реальной оплаты нужна интеграция платёжного шлюза.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© BeautyBox — демонстрационный проект для диплома. <button id="open-feedback" class="linkish">Написать нам</button></p>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
